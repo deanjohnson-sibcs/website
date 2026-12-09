@@ -109,6 +109,23 @@
     new MutationObserver(function(){ palette(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
+  /* ---- Back to top ---- */
+  var toTop = document.createElement("button");
+  toTop.type = "button";
+  toTop.className = "to-top";
+  toTop.setAttribute("aria-label", "Back to top");
+  toTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(toTop);
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+  function toTopToggle() {
+    if (window.scrollY > 600) toTop.classList.add("show");
+    else toTop.classList.remove("show");
+  }
+  window.addEventListener("scroll", toTopToggle, { passive: true });
+  toTopToggle();
+
   /* ---- Footer year ---- */
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
